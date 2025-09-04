@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Navigation - E-Commerce Store</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        .test-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .test-links a {
+            display: block;
+            padding: 15px;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            text-align: center;
+        }
+        .test-links a:hover {
+            background: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <h1>E-Commerce Test Navigation</h1>
+    <p>Click the links below to test each page:</p>
+    
+    <div class="test-links">
+        <a href="index.html">1. Homepage</a>
+        <a href="cart.html">2. Cart Page</a>
+        <a href="delivery.html">3. Delivery Page</a>
+        <a href="payment-success.html">4. Payment Success Page</a>
+    </div>
+    
+    <h2>Debug Info:</h2>
+    <p>If pages 2 and 3 don't work, check:</p>
+    <ul>
+        <li>Open browser developer tools (F12)</li>
+        <li>Check the Console tab for JavaScript errors</li>
+        <li>Check the Network tab to see if files are loading</li>
+    </ul>
+    
+    <script>
+        console.log('Test page loaded successfully');
+        console.log('Current URL:', window.location.href);
+    </script>
+</body>
+</html>

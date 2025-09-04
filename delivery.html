@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery - E-Commerce Store</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 20px;
+        }
+
+        .delivery-section {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .delivery-options {
+            margin-bottom: 30px;
+        }
+
+        .delivery-option {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .delivery-option:hover {
+            border-color: #3498db;
+        }
+
+        .delivery-option.selected {
+            border-color: #3498db;
+            background-color: #f8f9ff;
+        }
+
+        .delivery-option input[type="radio"] {
+            margin-right: 15px;
+            transform: scale(1.2);
+        }
+
+        .delivery-option label {
+            flex: 1;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .delivery-price {
+            font-weight: 600;
+            color: #27ae60;
+        }
+
+        .delivery-date {
+            margin-top: 15px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .promocode-section {
+            margin-bottom: 30px;
+        }
+
+        .promocode-input {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .promocode-input input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .apply-btn {
+            padding: 12px 20px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+
+        .apply-btn:hover {
+            background: #2980b9;
+        }
+
+        .discount-info {
+            font-size: 14px;
+            color: #27ae60;
+            font-weight: 500;
+        }
+
+        .order-summary {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 30px;
+            height: fit-content;
+        }
+
+        .summary-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .summary-line.total {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2c3e50;
+            border-top: 2px solid #eee;
+            padding-top: 15px;
+            margin-top: 15px;
+        }
+
+        .summary-label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .info-icon {
+            width: 16px;
+            height: 16px;
+            background: #3498db;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: bold;
+            cursor: help;
+        }
+
+        .summary-value {
+            font-weight: 600;
+        }
+
+        .discount-value {
+            color: #27ae60;
+        }
+
+        .tax-value {
+            color: #e74c3c;
+        }
+
+        .total-value {
+            color: #2c3e50;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .proceed-btn {
+            flex: 1;
+            padding: 15px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .proceed-btn:hover {
+            background: #2980b9;
+        }
+
+        .continue-shopping-btn {
+            flex: 1;
+            padding: 15px;
+            background: white;
+            color: #666;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .continue-shopping-btn:hover {
+            background: #f8f9fa;
+            border-color: #999;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Delivery</h1>
+        </div>
+
+        <div class="main-content">
+            <div class="delivery-section">
+                <div class="section-title">Delivery Options</div>
+                <div class="delivery-options">
+                    <div class="delivery-option selected" onclick="selectDelivery('free')">
+                        <input type="radio" name="delivery" value="free" checked>
+                        <label>Free</label>
+                        <span class="delivery-price">$0.00</span>
+                    </div>
+                    <div class="delivery-option" onclick="selectDelivery('express')">
+                        <input type="radio" name="delivery" value="express">
+                        <label>Express</label>
+                        <span class="delivery-price">$9.99</span>
+                    </div>
+                </div>
+                <div class="delivery-date">
+                    <strong>Delivery date:</strong> June 22, 2024
+                </div>
+
+                <div class="promocode-section">
+                    <div class="section-title">Promocode</div>
+                    <div class="promocode-input">
+                        <input type="text" id="promocodeInput" placeholder="Enter promocode">
+                        <button class="apply-btn" onclick="applyPromocode()">Apply</button>
+                    </div>
+                    <div class="discount-info" id="discountInfo" style="display: none;">
+                        20% off discount applied!
+                    </div>
+                </div>
+            </div>
+
+            <div class="order-summary">
+                <div class="summary-title">Order Summary</div>
+                <div class="summary-line">
+                    <span class="summary-label">Subtotal</span>
+                    <span class="summary-value" id="subtotal">$80.96</span>
+                </div>
+                <div class="summary-line" id="discountLine" style="display: none;">
+                    <span class="summary-label">Discount (20%)</span>
+                    <span class="summary-value discount-value" id="discountAmount">-$16.19</span>
+                </div>
+                <div class="summary-line">
+                    <span class="summary-label">
+                        Delivery
+                        <span class="info-icon" title="Free delivery on orders over $50">i</span>
+                    </span>
+                    <span class="summary-value" id="deliveryCost">$0.00</span>
+                </div>
+                <div class="summary-line">
+                    <span class="summary-label">
+                        Tax
+                        <span class="info-icon" title="Tax calculated based on your location">i</span>
+                    </span>
+                    <span class="summary-value tax-value" id="tax">+$14.00</span>
+                </div>
+                <div class="summary-line total">
+                    <span class="summary-label">Total</span>
+                    <span class="summary-value total-value" id="total">$78.76</span>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="proceed-btn" onclick="proceedToPayment()">Proceed to checkout</button>
+                    <button class="continue-shopping-btn" onclick="continueShopping()">Continue shopping</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        console.log('Delivery page loaded successfully');
+        
+        let deliveryCost = 0;
+        let discountApplied = false;
+        let subtotal = 80.96;
+        let tax = 14.00;
+
+        // Load cart data from sessionStorage
+        window.addEventListener('load', function() {
+            const savedSubtotal = sessionStorage.getItem('subtotal');
+            if (savedSubtotal) {
+                subtotal = parseFloat(savedSubtotal);
+                document.getElementById('subtotal').textContent = `$${subtotal.toFixed(2)}`;
+            } else {
+                // Fallback data if accessed directly
+                subtotal = 80.96;
+                document.getElementById('subtotal').textContent = `$${subtotal.toFixed(2)}`;
+            }
+            updateTotal();
+        });
+
+        function selectDelivery(type) {
+            // Remove selected class from all options
+            document.querySelectorAll('.delivery-option').forEach(option => {
+                option.classList.remove('selected');
+                option.querySelector('input').checked = false;
+            });
+
+            // Add selected class to clicked option
+            event.currentTarget.classList.add('selected');
+            event.currentTarget.querySelector('input').checked = true;
+
+            // Update delivery cost
+            if (type === 'free') {
+                deliveryCost = 0;
+            } else {
+                deliveryCost = 9.99;
+            }
+
+            document.getElementById('deliveryCost').textContent = `$${deliveryCost.toFixed(2)}`;
+            updateTotal();
+        }
+
+        function applyPromocode() {
+            const promocode = document.getElementById('promocodeInput').value.trim().toLowerCase();
+            
+            if (promocode === 'save20' || promocode === 'discount20') {
+                discountApplied = true;
+                document.getElementById('discountInfo').style.display = 'block';
+                document.getElementById('discountLine').style.display = 'flex';
+                
+                const discountAmount = subtotal * 0.2;
+                document.getElementById('discountAmount').textContent = `-$${discountAmount.toFixed(2)}`;
+                
+                updateTotal();
+                alert('Promocode applied successfully! 20% discount added.');
+            } else {
+                alert('Invalid promocode. Please try again.');
+            }
+        }
+
+        function updateTotal() {
+            let total = subtotal + deliveryCost + tax;
+            
+            if (discountApplied) {
+                total -= subtotal * 0.2;
+            }
+            
+            document.getElementById('total').textContent = `$${total.toFixed(2)}`;
+        }
+
+        function proceedToPayment() {
+            // Store order data
+            const orderData = {
+                subtotal: subtotal,
+                deliveryCost: deliveryCost,
+                tax: tax,
+                discount: discountApplied ? subtotal * 0.2 : 0,
+                total: parseFloat(document.getElementById('total').textContent.replace('$', ''))
+            };
+            
+            sessionStorage.setItem('orderData', JSON.stringify(orderData));
+            window.location.href = 'payment-success.html';
+        }
+
+        function continueShopping() {
+            window.location.href = 'cart.html';
+        }
+    </script>
+</body>
+</html>
